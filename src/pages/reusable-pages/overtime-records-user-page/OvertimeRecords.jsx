@@ -32,93 +32,81 @@ const OvertimeRecords = () => {
   
 
   return (
-    <div className="overtime-container">
-      <div className="card shadow-sm overtime-card">
-        <div className="card-header bg-primary text-white d-flex align-items-center overtime-header">
-          <h5 className="mb-0">Overtime Request Records</h5>
-        </div>
+    <div className="overtime-records">
+      <header className="overtime-records-header">
+        <h2>Overtime Request Records</h2>
+        <ul className="overtime-tabs" role="tablist" aria-label="Overtime status">
+          <li role="presentation">
+            <button
+              className={`overtime-tab ${activeTab === 'for-approval' ? 'active' : ''}`}
+              onClick={() => setActiveTab('for-approval')}
+            >
+              For Approval
+            </button>
+          </li>
+          <li role="presentation">
+            <button
+              className={`overtime-tab ${activeTab === 'engineering-review' ? 'active' : ''}`}
+              onClick={() => setActiveTab('engineering-review')}
+            >
+              For Engineering Review
+            </button>
+          </li>
+          <li role="presentation">
+            <button
+              className={`overtime-tab ${activeTab === 'rejected' ? 'active' : ''}`}
+              onClick={() => setActiveTab('rejected')}
+            >
+              Rejected
+            </button>
+          </li>
+          <li role="presentation">
+            <button
+              className={`overtime-tab ${activeTab === 'approved' ? 'active' : ''}`}
+              onClick={() => setActiveTab('approved')}
+            >
+              Approved
+            </button>
+          </li>
+        </ul>
+      </header>
 
-        <div className="card-body p-0">
-          {/* 🔘 Modern Tabs */}
-          <div className="overtime-tabs-wrapper">
-            <ul className="nav nav-tabs overtime-tabs" role="tablist">
-              <li className="nav-item" role="presentation">
-                <button
-                  className={`nav-link ${activeTab === 'for-approval' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('for-approval')}
-                >
-                  <i className="bi bi-hourglass-split me-2"></i> For Approval
-                </button>
-              </li>
+      <div>
+        {activeTab === 'for-approval' && (
+          <OvertimeTableStatus
+            status="for approval"
+            userId={userId}
+            canApprove={isDepartmentAllowed(departmentAccess['for-approval'])}
+            canEdit={false}
+          />
+        )}
 
-              <li className="nav-item" role="presentation">
-                <button
-                  className={`nav-link ${activeTab === 'engineering-review' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('engineering-review')}
-                >
-                  <i className="bi bi-gear-wide-connected me-2"></i> For Engineering Review
-                </button>
-              </li>
+        {activeTab === 'engineering-review' && (
+          <OvertimeTableStatus
+            status="for engineering review"
+            userId={userId}
+            canApprove={isDepartmentAllowed(departmentAccess['engineering-review'])}
+            canEdit={false}
+          />
+        )}
 
-              <li className="nav-item" role="presentation">
-                <button
-                  className={`nav-link ${activeTab === 'rejected' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('rejected')}
-                >
-                  <i className="bi bi-x-circle me-2"></i> Rejected
-                </button>
-              </li>
+        {activeTab === 'rejected' && (
+          <OvertimeTableStatus
+            status="rejected"
+            userId={userId}
+            canApprove={false}
+            canEdit={true}
+          />
+        )}
 
-              <li className="nav-item" role="presentation">
-                <button
-                  className={`nav-link ${activeTab === 'approved' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('approved')}
-                >
-                  <i className="bi bi-check-circle me-2"></i> Approved
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* 🧾 Reusable Table Component */}
-          <div className="tab-content p-3">
-            {activeTab === 'for-approval' && (
-              <OvertimeTableStatus
-                status="for approval"
-                userId={userId}
-                canApprove={isDepartmentAllowed(departmentAccess['for-approval'])}
-                canEdit={false}
-              />
-            )}
-
-            {activeTab === 'engineering-review' && (
-              <OvertimeTableStatus
-                status="for engineering review"
-                userId={userId}
-                canApprove={isDepartmentAllowed(departmentAccess['engineering-review'])}
-                canEdit={false}
-              />
-            )}
-
-            {activeTab === 'rejected' && (
-              <OvertimeTableStatus
-                status="rejected"
-                userId={userId}
-                canApprove={false}
-                canEdit={true}
-              />
-            )}
-
-            {activeTab === 'approved' && (
-              <OvertimeTableStatus
-                status="approved"
-                userId={userId}
-                canApprove={false}
-                canEdit={false}
-              />
-            )}
-          </div>
-        </div>
+        {activeTab === 'approved' && (
+          <OvertimeTableStatus
+            status="approved"
+            userId={userId}
+            canApprove={false}
+            canEdit={false}
+          />
+        )}
       </div>
     </div>
   );

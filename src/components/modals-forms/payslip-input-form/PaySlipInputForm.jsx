@@ -268,309 +268,215 @@ useEffect(() => {
       
 
   return (
-    <>
-      <div className="container my-4">
+    <section className="payslip-builder" aria-labelledby="payslip-builder-title">
+      <header className="payslip-builder-heading">
+        <h2 id="payslip-builder-title">Payslip Generation Form</h2>
+      </header>
 
-          {/* Header */}
-          <div className="payslip-header">
-            <h4 className="payslip-title">Payslip Generation Form</h4>
-          </div>
-
-          <div className="row g-0">
-            
-            {/* Employee Info Panel */}
-            <div className="col-lg-4 col-md-5">
-              <div className="form-section employee-info-section">
-                <div className="employee-info-card">
-                  <h5 className="mb-3" style={{color: '#495057', fontWeight: '600'}}>Employee Information</h5>
-                  
-                  <div className="info-value">
-                    <span className="info-label">Name:</span>
-                    <div>{`${props.employee?.firstname || ''} ${props.employee?.lastname || ''}` || '---'}</div>
-                  </div>
-                  
-                  <div className="info-value">
-                    <span className="info-label">Employee ID:</span>
-                    <div>{props.employee?.employee_id || '---'}</div>
-                  </div>
-                  
-                  <div className="info-value">
-                    <span className="info-label">Department:</span>
-                    <div>{props.employee?.department_details?.name || '---'}</div>
-                  </div>
-
-                  <div className="info-value">
-                    <span className="info-label">Daily Salary:</span>
-                    <div>{ props.employee?.salary || '---' }</div>
-                  </div>
-                  
-                  <div className="info-value mb-0">
-                    <span className="info-label">Total Overtime Hours:</span>
-                    <div>{ totalOvertime || '---' }</div>
-                  </div>
-
-                  <div className="info-value mb-0">
-                    <span className="info-label">Overtime Rate:</span>
-                    <div>{ formatTwoDecimal(getOvertimeRate()) }</div>
-                  </div>
-
-                  <div className="info-value mb-0">
-                    <span className="info-label">Total Hours Recorded:</span>
-                    <div>{ formatTwoDecimal(cutOffTotalHours) || '---' }</div>
-                  </div>
-
-                  <div className="info-value mb-0">
-                    <span className="info-label">System Estimated Total Hours :</span>
-                    <div>{ formatTwoDecimal(estimatedCutOffTotalHours) || '---' }</div>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-
-            {/* Form Panel */}
-            <div className="col-lg-8 col-md-7">
-              <div className="form-section">
-                <form>
-                  
-                  {/* Cut-off Dates */}
-                  <div className="date-range-container">
-                    <h6 className="mb-3" style={{color: '#495057', fontWeight: '600'}}>Pay Period</h6>
-                    <div className="row g-3">
-
-                      <div className="col-sm-4">
-                        <label className="form-label">From Date</label>
-                        <input
-                          type="date"
-                          className="form-control long-date-input"
-                          value={props.dateRangeStatus.date_start}
-                          name='date_start'
-                          onChange={updateDateRangeStatus}
-                          // disabled={!!props.dateRangeStatus?.date_start}
-                        />
-                      </div>
-                      <div className="col-sm-4">
-                        <label className="form-label">To Date</label>
-                        <input
-                          type="date"
-                          className="form-control long-date-input"
-                          value={props.dateRangeStatus.date_end}
-                          name='date_end'
-                          onChange={updateDateRangeStatus}
-                          // disabled={!!props.dateRangeStatus?.date_end}
-                        />
-                      </div>
-
-                      <div className="col-sm-4 d-flex align-items-end mt-5">
-                        <button
-                          type="button"
-                          className="btn btn-add btn-sm w-100"
-                          onClick={searchDtr}
-                        >
-                          Search
-                        </button>
-                      </div>
-
-                    </div>
-                  </div>
-
-                  <div className="gross-pay-section">
-
-                  {/* OT Gross Pay */}
-                    <div className="row align-items-center">
-                      <div className="col-sm-6">
-                        <label className="form-label mb-0">Overtime</label>
-                      </div>
-                      <div className="col-sm-6">
-                        <div className="input-group">
-                          <span className="input-group-text">₱</span>
-                          <input
-                            type="number"
-                            className="form-control"
-                            value={formatTwoDecimal(grossOtPay)}
-                            onChange={(e) => setGrossOtPay(e.target.value)}
-                            min="0"
-                            step="0.01"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                    <br />
-
-                    {/* Gross Pay */}
-                    <div className="row align-items-center">
-                      <div className="col-sm-6">
-                        <label className="form-label mb-0">Base Gross Pay</label>
-                      </div>
-                      <div className="col-sm-6">
-                        <div className="input-group">
-                          <span className="input-group-text">₱</span>
-                          <input
-                            type="number"
-                            className="form-control"
-                            value={formatTwoDecimal(grossPay)}
-                            onChange={(e) => setGrossPay(e.target.value)}
-                            min="0"
-                            step="0.01"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <hr className="section-divider" />
-
-                  {/* Additional Pay Section */}
-                  <div className="mb-4">
-                    <div className="section-header">
-                      <h6 className="section-title">Additional Earnings</h6>
-                      <button
-                        type="button"
-                        className="btn btn-add btn-sm"
-                        onClick={() => handleAddRow("additional")}
-                      >
-                        + Add Earning
-                      </button>
-                    </div>
-
-                    {additionalPays.map((item, idx) => (
-                      <div className="dynamic-row" key={`add-${idx}`}>
-                        <div className="row g-2 align-items-center">
-                          <div className="col-sm-6">
-                            <input
-                              type="text"
-                              className="form-control"
-                              placeholder="e.g., Overtime, Bonus"
-                              value={item.label}
-                              onChange={(e) => handleChange(idx, "label", e.target.value, "additional")}
-                            />
-                          </div>
-                          <div className="col-sm-4">
-                            <div className="input-group">
-                              <span className="input-group-text">₱</span>
-                              <input
-                                type="number"
-                                className="form-control"
-                                placeholder="0.00"
-                                value={item.amount}
-                                onChange={(e) => handleChange(idx, "amount", e.target.value, "additional")}
-                                min="0"
-                                step="0.01"
-                              />
-                            </div>
-                          </div>
-                          <div className="col-sm-2">
-                            <button
-                              type="button"
-                              className="btn btn-remove btn-sm w-100"
-                              onClick={() => removeRow(idx, "additional")}
-                            >
-                              Remove
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Deductions Section */}
-                  <div className="mb-4">
-                    <div className="section-header">
-                      <h6 className="section-title">Deductions</h6>
-                      <button
-                        type="button"
-                        className="btn btn-add btn-sm"
-                        onClick={() => handleAddRow("deduction")}
-                      >
-                        + Add Deduction
-                      </button>
-                    </div>
-
-                    {deductions.map((item, idx) => (
-                      <div className="dynamic-row" key={`ded-${idx}`}>
-                        <div className="row g-2 align-items-center">
-                          <div className="col-sm-6">
-                            <input
-                              type="text"
-                              className="form-control"
-                              placeholder="e.g., Tax, Insurance"
-                              value={item.label}
-                              onChange={(e) => handleChange(idx, "label", e.target.value, "deduction")}
-                            />
-                          </div>
-                          <div className="col-sm-4">
-                            <div className="input-group">
-                              <span className="input-group-text">₱</span>
-                              <input
-                                type="number"
-                                className="form-control"
-                                placeholder="0.00"
-                                value={item.amount}
-                                onChange={(e) => handleChange(idx, "amount", e.target.value, "deduction")}
-                                min="0"
-                                step="0.01"
-                              />
-                            </div>
-                          </div>
-                          <div className="col-sm-2">
-                            <button
-                              type="button"
-                              className="btn btn-remove btn-sm w-100"
-                              onClick={() => removeRow(idx, "deduction")}
-                            >
-                              Remove
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Final Pay */}
-                  <div className="final-pay-section">
-                    <div className="row align-items-center">
-                      <div className="col-sm-6">
-                        <label className="final-pay-label mb-0">Net Pay</label>
-                      </div>
-                      <div className="col-sm-6">
-                        <div className="input-group">
-                          <span className="input-group-text">₱</span>
-                          <input 
-                            type="text" 
-                            className="form-control final-pay-input" 
-                            value={calculateFinalPay()} 
-                            readOnly 
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                </form>
-              </div>
-            </div>
-          </div>
-
-          {/* Submit Section */}
-          <div className="submit-section">
-            <button 
-              type="button" 
-              className="btn btn-submit"
-              onClick={(e) => handlePostEarnings(e)}
-            >
-              Generate Payslip
+      <form className="payslip-builder-form">
+        <section className="payslip-panel payslip-period">
+          <h3>Pay period</h3>
+          <div className="payslip-date-fields">
+            <label className="payslip-field">
+              <span>From date</span>
+              <input
+                type="date"
+                value={props.dateRangeStatus.date_start}
+                name="date_start"
+                onChange={updateDateRangeStatus}
+              />
+            </label>
+            <label className="payslip-field">
+              <span>To date</span>
+              <input
+                type="date"
+                value={props.dateRangeStatus.date_end}
+                name="date_end"
+                onChange={updateDateRangeStatus}
+              />
+            </label>
+            <button type="button" className="payslip-primary" onClick={searchDtr}>
+              Search
             </button>
           </div>
+        </section>
 
-          {postAdditionalEarningBool && (
-            <FloatNotification 
-              message={notification.message} 
-              type={notification.type} 
-              onClose={closeNotification}
-            />
-          )}
+        <aside className="payslip-panel payslip-employee">
+          <h3>Employee information</h3>
+          <dl className="payslip-facts">
+            <div className="payslip-employee-name">
+              <dt>Name</dt>
+              <dd>{`${props.employee?.firstname || ''} ${props.employee?.lastname || ''}` || '---'}</dd>
+            </div>
+            <div>
+              <dt>Employee ID</dt>
+              <dd>{props.employee?.employee_id || '---'}</dd>
+            </div>
+            <div>
+              <dt>Department</dt>
+              <dd>{props.employee?.department_details?.name || '---'}</dd>
+            </div>
+            <div>
+              <dt>Daily salary</dt>
+              <dd>{ props.employee?.salary || '---' }</dd>
+            </div>
+            <div>
+              <dt>Overtime rate</dt>
+              <dd>{ formatTwoDecimal(getOvertimeRate()) }</dd>
+            </div>
+            <div>
+              <dt>Overtime hours</dt>
+              <dd>{ totalOvertime || '---' }</dd>
+            </div>
+            <div>
+              <dt>Recorded hours</dt>
+              <dd>{ formatTwoDecimal(cutOffTotalHours) || '---' }</dd>
+            </div>
+            <div>
+              <dt>System-estimated hours</dt>
+              <dd>{ formatTwoDecimal(estimatedCutOffTotalHours) || '---' }</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section className="payslip-panel payslip-amounts">
+          <h3>Pay amounts</h3>
+          <div className="payslip-amount-fields">
+            <label className="payslip-field">
+              <span>Base gross pay</span>
+              <span className="payslip-currency">
+                <span aria-hidden="true">₱</span>
+                <input
+                  type="number"
+                  value={formatTwoDecimal(grossPay)}
+                  onChange={(e) => setGrossPay(e.target.value)}
+                  min="0"
+                  step="0.01"
+                />
+              </span>
+            </label>
+            <label className="payslip-field">
+              <span>Overtime pay</span>
+              <span className="payslip-currency">
+                <span aria-hidden="true">₱</span>
+                <input
+                  type="number"
+                  value={formatTwoDecimal(grossOtPay)}
+                  onChange={(e) => setGrossOtPay(e.target.value)}
+                  min="0"
+                  step="0.01"
+                />
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <div className="payslip-adjustments">
+          <section className="payslip-panel payslip-adjustment">
+            <div className="payslip-panel-heading">
+              <h3>Additional earnings</h3>
+              <button type="button" className="payslip-secondary" onClick={() => handleAddRow("additional")}>
+                + Add Earning
+              </button>
+            </div>
+            <div className="payslip-adjustment-rows">
+              {additionalPays.map((item, idx) => (
+                <div className="payslip-adjustment-row" key={`add-${idx}`}>
+                  <label className="payslip-field">
+                    <span>Description</span>
+                    <input
+                      type="text"
+                      placeholder="e.g., Overtime, Bonus"
+                      value={item.label}
+                      onChange={(e) => handleChange(idx, "label", e.target.value, "additional")}
+                    />
+                  </label>
+                  <label className="payslip-field">
+                    <span>Amount</span>
+                    <span className="payslip-currency">
+                      <span aria-hidden="true">₱</span>
+                      <input
+                        type="number"
+                        placeholder="0.00"
+                        value={item.amount}
+                        onChange={(e) => handleChange(idx, "amount", e.target.value, "additional")}
+                        min="0"
+                        step="0.01"
+                      />
+                    </span>
+                  </label>
+                  <button type="button" className="payslip-remove" onClick={() => removeRow(idx, "additional")}>
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="payslip-panel payslip-adjustment">
+            <div className="payslip-panel-heading">
+              <h3>Deductions</h3>
+              <button type="button" className="payslip-secondary" onClick={() => handleAddRow("deduction")}>
+                + Add Deduction
+              </button>
+            </div>
+            <div className="payslip-adjustment-rows">
+              {deductions.map((item, idx) => (
+                <div className="payslip-adjustment-row" key={`ded-${idx}`}>
+                  <label className="payslip-field">
+                    <span>Description</span>
+                    <input
+                      type="text"
+                      placeholder="e.g., Tax, Insurance"
+                      value={item.label}
+                      onChange={(e) => handleChange(idx, "label", e.target.value, "deduction")}
+                    />
+                  </label>
+                  <label className="payslip-field">
+                    <span>Amount</span>
+                    <span className="payslip-currency">
+                      <span aria-hidden="true">₱</span>
+                      <input
+                        type="number"
+                        placeholder="0.00"
+                        value={item.amount}
+                        onChange={(e) => handleChange(idx, "amount", e.target.value, "deduction")}
+                        min="0"
+                        step="0.01"
+                      />
+                    </span>
+                  </label>
+                  <button type="button" className="payslip-remove" onClick={() => removeRow(idx, "deduction")}>
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
-    </>
+
+        <footer className="payslip-summary">
+          <label className="payslip-field">
+            <span>Net pay</span>
+            <span className="payslip-currency">
+              <span aria-hidden="true">₱</span>
+              <input type="text" value={calculateFinalPay()} readOnly />
+            </span>
+          </label>
+          <button type="button" className="payslip-primary" onClick={(e) => handlePostEarnings(e)}>
+            Generate Payslip
+          </button>
+        </footer>
+      </form>
+
+      {postAdditionalEarningBool && (
+        <FloatNotification
+          message={notification.message}
+          type={notification.type}
+          onClose={closeNotification}
+        />
+      )}
+    </section>
   )
 }
 

@@ -4,6 +4,7 @@ import { Modal } from 'bootstrap/dist/js/bootstrap.bundle.min';
 import { getAllUsersWithPagination, deleteUser } from '../../../store/features/userSlice';
 import { deleteConfirmation } from '../../../customs/global/alertDialog';
 import EmployeesForm from './../../../components/modals-forms/employees-form/EmployeesForm'
+import '../../../customs/css/DataTable.css';
 import './Employees.css';
 
 const EmployeesList = () => {
@@ -104,66 +105,59 @@ const EmployeesList = () => {
   return (
     <div className="employees-container">
 
-      <div className="card shadow-sm">
-        <div className="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-          <h5 className="mb-0">Employee List</h5>
+      <section className="data-table employees-panel" aria-labelledby="employee-list-heading">
+        <header className="data-table-header employees-heading">
+          <h2 id="employee-list-heading">Employee List</h2>
           <button 
-            className="btn btn-light btn-sm"
+            className="data-table-add"
             onClick={handleAdd}
             disabled={loading}
           >
-            <i className="bi bi-plus-circle me-1"></i>
             Add Employee
           </button>
-        </div>
+        </header>
 
-        <div className="card-body">
+        <div>
           {/* Search and Info Row */}
-          <div className="row mb-3">
-            <div className="col-md-6">
-              <div className="input-group">
-                <span className="input-group-text">
-                  🔍
-                </span>
-                <input
-                  type="text"
-                  className="form-control"
-                  placeholder="Search employees..."
-                  value={searchInput}
-                  onChange={(e) => setSearchInput(e.target.value)}
-                  onKeyPress={handleSearchKeyPress}
-                  disabled={loading}
-                />
+          <div className="employees-toolbar">
+            <div className="employees-search">
+              <input
+                type="text"
+                className="data-table-input"
+                aria-label="Search employees"
+                placeholder="Search employees..."
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                onKeyPress={handleSearchKeyPress}
+                disabled={loading}
+              />
+              <button
+                className="employees-search-button"
+                onClick={handleSearch}
+                disabled={loading}
+              >
+                Search
+              </button>
+              {activeSearch && (
                 <button
-                  className="btn btn-primary"
-                  onClick={handleSearch}
+                  className="employees-clear-button"
+                  onClick={handleClearSearch}
                   disabled={loading}
+                  title="Clear search"
                 >
-                  Search
+                  Clear
                 </button>
-                {activeSearch && (
-                  <button
-                    className="btn btn-outline-secondary"
-                    onClick={handleClearSearch}
-                    disabled={loading}
-                    title="Clear search"
-                  >
-                    Clear
-                  </button>
-                )}
-              </div>
+              )}
             </div>
-            <div className="col-md-6 text-end">
-              <small className="text-muted">
-                Showing {employees.length} of {total} employees
-                {activeSearch && <span> (filtered)</span>}
-              </small>
-            </div>
+            <small className="employees-count">
+              Showing {employees.length} of {total} employees
+              {activeSearch && <span> (filtered)</span>}
+            </small>
           </div>
 
           {/* Loading Spinner */}
           {loading ? (
-            <div className="text-center py-5">
+            <div className="employees-loading">
               <div className="spinner-border text-primary" role="status">
                 <span className="visually-hidden">Loading...</span>
               </div>
@@ -171,74 +165,58 @@ const EmployeesList = () => {
           ) : (
             <>
               {/* Table */}
-              <div className="table-responsive">
-                <table className="table align-middle">
-                  <thead className="table-dark">
+              <div className="data-table-scroll">
+                <table className="data-table-grid">
+                  <thead>
                     <tr>
                       <th>Employee ID</th>
-                      <th>Fullname</th>
+                      <th>Full name</th>
                       <th>Email</th>
                       <th>Department</th>
-                      <th className="text-center">Actions</th>
+                      <th className="data-table-action-cell">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {employees.length > 0 ? (
                       employees.map((employee) => (
                         <tr key={employee.id}>
-                          <td className="fw-bold">{employee.employee_id}</td>
+                          <td className="employees-id">{employee.employee_id}</td>
                           <td>
-                            {employee.firstname} {employee.middlename} {employee.lastname}
-                            <br />
-                            <small className="text-muted">({employee.nickname})</small>
+                            <span className="employees-name">{employee.firstname} {employee.middlename} {employee.lastname}</span>
+                            <small className="employees-nickname">({employee.nickname})</small>
                           </td>
                           <td>{employee.email}</td>
                           <td>
-                            <span className="badge bg-info text-dark">
+                            <span className="employees-department">
                               {employee.department_name}
                             </span>
                           </td>
-                          <td className="text-center">
+                          <td className="data-table-action-cell">
+                            <div className="data-table-actions">
                               <button
-                                className="btn btn-outline-primary"
+                                className="data-table-details"
                                 onClick={() => handleView(employee)}
                                 title="View/Edit"
                               >
                                 Edit
                               </button>
                               <button
-                                className="btn btn-outline-danger"
+                                className="data-table-delete"
                                 onClick={() => handleDelete(employee.id)}
                                 title="Delete"
                               >
                                 Delete
                               </button>
+                            </div>
                           </td>
                         </tr>
                       ))
                     ) : (
                       <tr>
-                        <td
-                          colSpan={7}
-                          style={{
-                            padding: 0,
-                          }}
-                        >
-                          <div
-                            style={{
-                              width: "100%",
-                              minHeight: "80px",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                            }}
-                          >
-                            <span className="text-muted">
-                              {activeSearch
-                                ? "No employees found matching your search"
-                                : "No employees found"}
-                            </span>
-                          </div>
+                        <td colSpan={5} className="data-table-empty">
+                          {activeSearch
+                            ? "No employees found matching your search"
+                            : "No employees found"}
                         </td>
                       </tr>
                     )}
@@ -248,8 +226,8 @@ const EmployeesList = () => {
 
               {/* Pagination */}
               {totalPages > 1 && (
-                <div aria-label="Employee pagination" className="mt-3">
-                  <ul className="pagination justify-content-center mb-0">
+                <div role="navigation" aria-label="Employee pagination" className="data-table-pagination">
+                  <ul className="employees-pagination">
                     <li className={`page-item ${page === 1 ? 'disabled' : ''}`}>
                       <button
                         className="page-link"
@@ -290,7 +268,7 @@ const EmployeesList = () => {
             </>
           )}
         </div>
-      </div>
+      </section>
 
       {/* Employee Form Modal - Import your EmployeesForm component */}
       <EmployeesForm modalRef={modalRef} selectedUser={selectedUser} />

@@ -1,5 +1,5 @@
 import { formatDateReadable, formatDateTime, formatDateTimeReadableAlp  } from '../../customs/global/manageDates';
-import './OvertimeTablePerUser.css';
+import '../../customs/css/UserRecordTable.css';
 
 const OvertimeTablePerUser = (props) => {
 
@@ -7,11 +7,11 @@ const OvertimeTablePerUser = (props) => {
   const data = props._getOtByUserId || [];
 
   return (
-    <div className="card mt-5">
-      <div className="card-body">
-
-        <div className="card-header">
-          Overtime from{' '}
+    <section className="user-record-table" aria-label="Overtime">
+      <header className="user-record-heading">
+        <h2>Overtime</h2>
+        <p>
+          From{' '}
           <b>
             {`${props.dateRangeStatus?.date_start
               ? formatDateReadable(props.dateRangeStatus?.date_start)
@@ -19,15 +19,17 @@ const OvertimeTablePerUser = (props) => {
               ? formatDateReadable(props.dateRangeStatus?.date_end)
               : '---'}`}
           </b>
-        </div>
+        </p>
+      </header>
 
-        <table className="table table-bordered mt-3">
-          <thead className="table-success">
-            <tr className="highlight-red">
+      <div className="user-record-scroll">
+        <table className="user-record-grid">
+          <thead>
+            <tr>
               <th>Date/Time Start</th>
               <th>Date/Time End</th>
-              <th>Total Hours</th>
-              <th>Payable hrs.</th>
+              <th className="user-record-number">Total Hours</th>
+              <th className="user-record-number">Payable hrs.</th>
               <th>Status</th>
             </tr>
           </thead>
@@ -35,28 +37,26 @@ const OvertimeTablePerUser = (props) => {
           {data.length === 0 ? (
             <tbody>
               <tr>
-                <td colSpan="5" style={{ height: '100px', textAlign: 'center' }}>
-                  <div className="d-flex justify-content-center align-items-center" style={{ height: '100%' }}>
-                    No Data Found
-                  </div>
+                <td colSpan="5" className="user-record-empty">
+                  No Data Found
                 </td>
               </tr>
             </tbody>
           ) : (
             <tbody>
               {data.map(e => (
-                <tr key={e.id} className={e?.total_hours < 8 ? 'highlight-red' : ''}>
+                <tr key={e.id} className={e?.total_hours < 8 ? 'user-record-short' : ''}>
                   <td>{e?.ot_date_time_start ? formatDateTimeReadableAlp(e.ot_date_time_start) : '---'}</td>
                   <td>{e?.ot_date_time_end ? formatDateTimeReadableAlp(e.ot_date_time_end) : '---'}</td>
-                  <td>{e?.total_hours || 0}</td>
-                  <td>{e?.hrs_payable || 0}</td>
+                  <td className="user-record-number">{e?.total_hours || 0}</td>
+                  <td className="user-record-number">{e?.hrs_payable || 0}</td>
                   <td>
                     {e?.status === 'for approval' ? (
-                      <span className="badge bg-secondary">{e.status}</span>
+                      <span className="user-record-status user-record-status--pending">{e.status}</span>
                     ) : e?.status === 'approved' ? (
-                      <span className="badge bg-success">{e.status}</span>
+                      <span className="user-record-status user-record-status--approved">{e.status}</span>
                     ) : (
-                      <span className="badge bg-danger">{e.status}</span>
+                      <span className="user-record-status user-record-status--other">{e.status}</span>
                     )}
                   </td>
                 </tr>
@@ -65,7 +65,7 @@ const OvertimeTablePerUser = (props) => {
           )}
         </table>
       </div>
-    </div>
+    </section>
   );
 };
 

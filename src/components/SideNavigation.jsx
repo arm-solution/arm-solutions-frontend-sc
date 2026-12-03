@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState } from 'react';
 import { logout } from '../customs/global/manageLocalStorage';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { resetCurrentDtr } from '../store/features/dtrSlice';
 import { useDispatch } from 'react-redux';
 import "./../customs/css/SideNavigation.css";
@@ -10,7 +10,7 @@ import { getLoggedInID } from '../customs/global/manageLocalStorage';
 // import { getDepartmentName } from '../customs/global/manageLocalStorage';
 // import { getDepartmentLoggedIn } from '../customs/global/manageLocalStorage';
 
-const SideNavigation = ({ isExpanded, handleToggle, showSideNav }) => {
+const SideNavigation = ({ isExpanded, showSideNav }) => {
     // const navigate = useNavigate();
     const dispatch = useDispatch();
 
@@ -36,22 +36,19 @@ const SideNavigation = ({ isExpanded, handleToggle, showSideNav }) => {
     return (
         <>
             <aside id="sidebar" className={isExpanded ? 'expand' : ''} style={style}>
-                <div className="d-flex">
-                    <button className="toggle-btn" type="button" onClick={handleToggle}>
-                        <i className="lni lni-grid-alt"></i>
-                    </button>
+                <div className="sidebar-brand">
                     <div className="sidebar-logo">
-                        <a href="#">Dashboard</a>
+                        <a href="#">ARM Solutions</a>
                     </div>
                 </div>
                 <ul className="sidebar-nav">
                     {isDepartmentAllowed([1,2]) && (
                         <li className="sidebar-item">
-                            <Link to='' className="sidebar-link">
+                            <NavLink to='' end className="sidebar-link" aria-label="Analytics">
                                 {/* <i className="lni lni-bar-chart"></i> */}
                                 <i className="lni lni-stats-up"></i>
                                 <span>Analytics</span>
-                            </Link>
+                            </NavLink>
                         </li>
                     )}
 
@@ -64,6 +61,8 @@ const SideNavigation = ({ isExpanded, handleToggle, showSideNav }) => {
                             href="#"
                             className={`sidebar-link has-dropdown ${expandedDropdown === 'dtr' ? '' : 'collapsed'}`}
                             data-bs-toggle="collapse"
+                            aria-label="DTR"
+                            aria-controls="dtr"
                             aria-expanded={expandedDropdown === 'dtr'}
                             onClick={() => toggleDropdown('dtr')}
                         >
@@ -74,27 +73,27 @@ const SideNavigation = ({ isExpanded, handleToggle, showSideNav }) => {
                         {isDepartmentAllowed() && (
                             
                             <li className="sidebar-item">
-                                <Link to='general/dtr' className="sidebar-link">My Dtr</Link>
+                                <NavLink to='general/dtr' className="sidebar-link">My Dtr</NavLink>
                             </li>
                         )}
                         {isDepartmentAllowed([1,2]) && (
                             <li className="sidebar-item">
-                                <Link to='common/dtr-request' className="sidebar-link">Dtr Requests</Link>
+                                <NavLink to='common/dtr-request' className="sidebar-link">Dtr Requests</NavLink>
                             </li>
                         )}
                         {isDepartmentAllowed([1,2,6]) && (
                             <li className="sidebar-item">
-                                <Link to='overtime-review' className="sidebar-link">Overtime Requests</Link>
+                                <NavLink to='overtime-review' className="sidebar-link">Overtime Requests</NavLink>
                             </li>
                         )}
                         {isDepartmentAllowed([6]) && (
                             <li className="sidebar-item">
-                                <Link to='dtr-review' className="sidebar-link">Dtr Review</Link>
+                                <NavLink to='dtr-review' className="sidebar-link">Dtr Review</NavLink>
                             </li>
                         )}
                         {isDepartmentAllowed() && (
                             <li className="sidebar-item">
-                                <Link to='cutoff' className="sidebar-link">Cut off</Link>
+                                <NavLink to='cutoff' className="sidebar-link">Cut off</NavLink>
                             </li>
                         )}
                         </ul>
@@ -102,10 +101,10 @@ const SideNavigation = ({ isExpanded, handleToggle, showSideNav }) => {
                 )}
                 {isDepartmentAllowed([1,8,6,5,7,3,4]) && (
                     <li className="sidebar-item">
-                        <Link to='common/qoutations' className="sidebar-link">
+                        <NavLink to='common/qoutations' className="sidebar-link" aria-label="Proposal">
                             <i className="lni lni-handshake"></i>
                             <span>Proposal</span>
-                        </Link>
+                        </NavLink>
                     </li>
                 )}
                 {isDepartmentAllowed() && (
@@ -116,6 +115,8 @@ const SideNavigation = ({ isExpanded, handleToggle, showSideNav }) => {
                             href="#"
                             className={`sidebar-link has-dropdown ${expandedDropdown === 'myrecords' ? '' : 'collapsed'}`}
                             data-bs-toggle="collapse"
+                            aria-label="My Records"
+                            aria-controls="myrecords"
                             aria-expanded={expandedDropdown === 'myrecords'}
                             onClick={() => toggleDropdown('myrecords')}
                         >
@@ -124,16 +125,16 @@ const SideNavigation = ({ isExpanded, handleToggle, showSideNav }) => {
                         </a>
                         <ul id="myrecords" className={`sidebar-dropdown list-unstyled collapse ${expandedDropdown === 'myrecords' ? 'show' : ''}`}>
                             <li className="sidebar-item">
-                                <Link to='general/my-payslip' className="sidebar-link">Pay Slip</Link>
+                                <NavLink to='general/my-payslip' className="sidebar-link">Pay Slip</NavLink>
                             </li>
                             <li className="sidebar-item">
-                                <Link to='general/my-attendance' className="sidebar-link">DTR Logs</Link>
+                                <NavLink to='general/my-attendance' className="sidebar-link">DTR Logs</NavLink>
                             </li>
                             <li className="sidebar-item">
-                                <Link to='general/file-overtime' className="sidebar-link">File Over Time</Link>
+                                <NavLink to='general/file-overtime' className="sidebar-link">File Over Time</NavLink>
                             </li>
                             <li className="sidebar-item">
-                                <Link to={`common/overtime-records/${getLoggedInID()}`} className="sidebar-link">Overtime Records</Link>
+                                <NavLink to={`common/overtime-records/${getLoggedInID()}`} className="sidebar-link">Overtime Records</NavLink>
                             </li>
                         </ul>
                     </li>
@@ -145,10 +146,10 @@ const SideNavigation = ({ isExpanded, handleToggle, showSideNav }) => {
                     <>
                     {/* Products */}
                         <li className="sidebar-item">
-                            <Link to='common/products' className="sidebar-link">
+                            <NavLink to='common/products' className="sidebar-link" aria-label="Products">
                                 <i className="lni lni-briefcase"></i>
                                 <span>Products</span>
-                            </Link>
+                            </NavLink>
                         </li>	
                     </>
                 )}
@@ -157,10 +158,10 @@ const SideNavigation = ({ isExpanded, handleToggle, showSideNav }) => {
                     <>
                     {/* Products */}
                         <li className="sidebar-item">
-                            <Link to='common/job-order' className="sidebar-link">
+                            <NavLink to='common/job-order' className="sidebar-link" aria-label="Job Order">
                                <i className="lni lni-users"></i>
                                 <span>Job Order</span>
-                            </Link>
+                            </NavLink>
                         </li>	
                     </>
                 )}
@@ -169,35 +170,35 @@ const SideNavigation = ({ isExpanded, handleToggle, showSideNav }) => {
                     <>
                       {/* Clients */}
                         <li className="sidebar-item">
-                            <Link to='common/clients' className="sidebar-link">
+                            <NavLink to='common/clients' className="sidebar-link" aria-label="Clients">
                                 <i className="lni lni-network"></i>
                                 <span>Clients</span>
-                            </Link>
+                            </NavLink>
                         </li>
                     </>
                 )}
 
                 {isDepartmentAllowed([1,2]) && (
                     <li className="sidebar-item">
-                        <Link to='employeeList' className="sidebar-link">
+                        <NavLink to='employeeList' className="sidebar-link" aria-label="Employees">
                             <i className="lni lni-list"></i>
                             <span>Employees</span>
-                        </Link>
+                        </NavLink>
                     </li>
                 )}
                 {isDepartmentAllowed() && (
                     <li className="sidebar-item">
-                        <Link to={`general/user-profile`} className="sidebar-link">
+                        <NavLink to={`general/user-profile`} className="sidebar-link" aria-label="Account Setting">
                             <i className="lni lni-cog"></i>
                             <span>Account Setting</span>
-                        </Link>
+                        </NavLink>
                     </li>
                 )}
 
 
                 </ul>
                 <div className="sidebar-footer">
-                    <Link className="sidebar-link" onClick={handleLogout}>
+                    <Link className="sidebar-link" aria-label="Logout" onClick={handleLogout}>
                         <i className="lni lni-exit"></i>
                         <span>Logout</span>
                     </Link>

@@ -1,22 +1,18 @@
 import React from 'react'
 
-const MobileFirstNavigation = ({ handleToggle }) => {
-
-  return (
-    <>
-        <nav className="navbar bg-dark navbar-mobile">
-          <div className="container-fluid">
-          <button className="toggle-btn-mobile button-toggle-mobile text-dark" onClick={handleToggle}>
-                  <i className="lni lni-grid-alt text-white font-weight-bold"></i>
-          </button>
-          <div className="flex-grow-1 text-center">
-                <p className="text-white m-0 mx-3 mr-5">Dashboardsss</p>
-            </div>
-          </div>
-        </nav>    
-    </>
-  )
-  
-}
+const MobileFirstNavigation = ({ handleToggle }) => (
+    <header className="dashboard-header">
+        <button
+            className="dashboard-menu-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-controls="sidebar"
+            onClick={handleToggle}
+        >
+            <span className="dashboard-menu-icon" aria-hidden="true" />
+        </button>
+        <span className="dashboard-header-title">Dashboard</span>
+    </header>
+)
 
 export default MobileFirstNavigation

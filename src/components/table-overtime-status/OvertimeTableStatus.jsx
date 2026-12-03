@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
+import '../../customs/css/DataTable.css';
 import './OvertimeTableStatus.css';
 import { useSelector, useDispatch } from 'react-redux';
 import { getOvertimeByUserId, updateOvertimeByID } from '../../store/features/overtime.Slice';
@@ -165,31 +166,31 @@ const OvertimeTableStatus = (props) => {
 
   return (
     <>
-      <div className="overtime-status-wrapper">
+      <div className="data-table overtime-status-wrapper">
         {/* 🔍 Date Range Filter */}
-        <div className="overtime-filter d-flex justify-content-end align-items-end flex-wrap">
-          <div className="overtime-date-field d-flex flex-column">
-            <label className="form-label">Date From</label>
+        <div className="overtime-filter">
+          <label className="overtime-date-field">
+            <span>From date</span>
             <input
               type="date"
               name="from"
               value={params.from}
               onChange={handleChange}
-              className="form-control form-control-sm"
+              className="data-table-input"
             />
-          </div>
-          <div className="overtime-date-field d-flex flex-column">
-            <label className="form-label">Date To</label>
+          </label>
+          <label className="overtime-date-field">
+            <span>To date</span>
             <input
               type="date"
               name="to"
               value={params.to}
               onChange={handleChange}
-              className="form-control form-control-sm"
+              className="data-table-input"
             />
-          </div>
+          </label>
           <button
-            className="btn btn-sm btn-primary overtime-search-btn"
+            className="overtime-search-btn"
             onClick={handleSearch}
             disabled={loading}
           >
@@ -198,15 +199,15 @@ const OvertimeTableStatus = (props) => {
         </div>
 
         {/* 📋 Table Section */}
-        <div className="table-responsive overtime-table-container">
-          <table className="table table-bordered table-hover align-middle mb-0 overtime-table">
-            <thead className="table-light">
+        <div className="data-table-scroll">
+          <table className="data-table-grid overtime-status-grid">
+            <thead>
               <tr>
                 <th>Date Start</th>
                 <th>Date End</th>
                 <th>Status</th>
                 <th>Date Filed</th>
-                <th></th>
+                <th className="data-table-action-cell">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -215,32 +216,25 @@ const OvertimeTableStatus = (props) => {
                   <tr key={item.id}>
                     <td>{formatDateTimeReadable(item.ot_date_time_start)}</td>
                     <td>{formatDateTimeReadable(item.ot_date_time_end)}</td>
-                    <td>{item.status}</td>
+                    <td><span className="overtime-status-badge" data-status={item.status}>{item.status}</span></td>
                     <td>{item.date_filed ? new Date(item.date_filed).toLocaleDateString() : '-'}</td>
-                    <td>
-                      <button
-                        className="btn btn-outline-primary me-3"
-                        onClick={() => handleDetailsClick(item)}
-                      >
-                        Details
-                      </button>
-                      
-                    {props.canEdit && parseInt(props.userId) === parseInt(getLoggedInID()) && (
-                      <button
-                        className="btn btn-outline-danger"
-                        onClick={() => handleResubmitEditOt(item)}
-                      >
-                        Edit
-                      </button>
-                    )}
-
-
+                    <td className="data-table-action-cell">
+                      <div className="data-table-actions">
+                        <button className="data-table-details" onClick={() => handleDetailsClick(item)}>
+                          Details
+                        </button>
+                        {props.canEdit && parseInt(props.userId) === parseInt(getLoggedInID()) && (
+                          <button className="overtime-edit-button" onClick={() => handleResubmitEditOt(item)}>
+                            Edit
+                          </button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="5" className="overtime-empty text-muted">
+                  <td colSpan="5" className="data-table-empty">
                     No records available for <strong>{props.status}</strong> requests
                   </td>
                 </tr>
@@ -250,12 +244,12 @@ const OvertimeTableStatus = (props) => {
         </div>
 
         {/* 🔸 Pagination Section */}
-        <div className="overtime-pagination-wrapper d-flex justify-content-between align-items-center flex-wrap border-top mt-2">
-          <span className="text-muted small">
+        <div className="data-table-pagination overtime-pagination-wrapper">
+          <span>
             Showing {records.length} of {_getOtByUserId?.total || 0} entries
           </span>
 
-          <ul className="pagination pagination-sm mb-0 overtime-pagination">
+          <ul className="overtime-pagination">
             <li className={`page-item ${params.page === 1 ? 'disabled' : ''}`}>
               <button className="page-link" onClick={handlePrev}>
                 Previous

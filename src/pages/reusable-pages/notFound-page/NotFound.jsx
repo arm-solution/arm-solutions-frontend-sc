@@ -1,15 +1,31 @@
-import React from 'react'
 import { Link } from 'react-router-dom';
-import Loading from '../../../components/loading-spinner/Loading';
+import armLogo from '../../../assets/images/arm_circle_logo-nbg.png';
+import './NotFound.css';
 
 const NotFound = () => {
   return (
-    <div className="container">
-        <h1 className="display-1">404</h1>
-        <p className="lead">Oops! The page you are looking for cannot be found.</p>
-        <Link to='/' className="btn btn-primary btn-home">Go to Homepage</Link>
-    </div>
-  )
-}
+    <main className="not-found-page">
+      <section className="not-found-card" aria-labelledby="not-found-heading">
+        <div className="not-found-status">
+          <span>404</span>
+        </div>
+        <div className="not-found-content">
+          <div className="not-found-brand">
+            <img src={armLogo} alt="" width="42" height="42" />
+            <span>ARM Solution Enterprises</span>
+          </div>
+          <div>
+            <h1 id="not-found-heading">Page not found</h1>
+            <p>The page may have moved, or the address may be incorrect.</p>
+          </div>
+          <Link to="/" className="not-found-home">
+            <span aria-hidden="true">&larr;</span>
+            Back to home
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+};
 
-export default NotFound
+export default NotFound;
