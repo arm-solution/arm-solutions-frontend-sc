@@ -1,9 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { Modal } from 'bootstrap/dist/js/bootstrap.bundle.min'
+import { FiChevronLeft, FiChevronRight, FiEye, FiPackage, FiPlus, FiSearch, FiTrash2 } from 'react-icons/fi'
 import { deleteConfirmation } from '../../../../customs/global/alertDialog'
 import { getAllProducts, deleteProduct } from '../../../../store/features/productSlice'
 import ProductsFormModal from '../../../../components/modals-forms/products-form/ProductFormModal'
+import '../../../../customs/css/DataTable.css'
+import './Products.css'
 
 const Client = () => {
   const modalRef = useRef(null)
@@ -104,74 +107,77 @@ const Client = () => {
 
   return (
     <>
-      <div className="px-4 py-3 fw-bold fs-4 bg-light mb-3">
-        Product Management
-      </div>
-
-      <div className="px-3 mt-4">
-        <div className="card shadow-sm w-100">
-          <div className="card-header bg-light">
-
-            {/* 🔍 SEARCH */}
-            <div className="d-flex justify-content-between align-items-center">
-              <input
-                type="text"
-                className="form-control w-50"
-                placeholder="Search name, sku, category, description..."
-                value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value)
-                  setPage(1) // 🔥 reset page on search
-                }}
-              />
-              <div>
-                <button className="btn btn-primary text-white me-2" onClick={handleSearch}>
-                  Search
-                </button>
-                <button className="btn btn-success" onClick={addProductModal}>
-                  Add Product
-                </button>
-              </div>
+      <div className="products-page">
+        <section className="data-table" aria-labelledby="products-title">
+          <header className="data-table-header">
+            <div className="products-heading">
+              <span className="products-heading-icon" aria-hidden="true"><FiPackage /></span>
+              <h2 id="products-title">Product Management</h2>
             </div>
+            <div className="data-table-controls">
+              <div className="products-search">
+                <FiSearch aria-hidden="true" />
+                <input
+                  type="text"
+                  className="data-table-input"
+                  placeholder="Search products…"
+                  aria-label="Search products by name, SKU, category, or description"
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value)
+                    setPage(1) // 🔥 reset page on search
+                  }}
+                />
+              </div>
+              <button type="button" className="products-search-button" onClick={handleSearch}>
+                Search
+              </button>
+              <button type="button" className="data-table-add" onClick={addProductModal}>
+                <FiPlus aria-hidden="true" /> Add Product
+              </button>
+            </div>
+          </header>
 
-          </div>
-
-          <div className="card-body p-0">
-            <table className="table table-bordered m-0">
-              <thead className="table-success">
+          <div className="data-table-scroll" role="region" aria-label="Products table" tabIndex={0}>
+            <table className="data-table-grid">
+              <thead>
                 <tr>
                   {columns.map(col => (
-                    <th key={col.accessor}>{col.header}</th>
+                    <th scope="col" key={col.accessor} data-column={col.accessor}>{col.header}</th>
                   ))}
-                  <th>Actions</th>
+                  <th scope="col" className="data-table-action-cell">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {allProducts?.data?.map(item => (
                   <tr key={item.id} className={item.stock_quantity === 0 ? 'table-danger' : ''}>
                     {columns.map(col => (
-                      <td key={col.accessor}>{item[col.accessor]}</td>
+                      <td key={col.accessor} data-column={col.accessor}><span>{item[col.accessor]}</span></td>
                     ))}
-                    <td>
-                      <button
-                        className="btn btn-info btn-sm me-1 text-white"
-                        onClick={() => handleView(item)}
-                      >
-                        Details
-                      </button>
-                      <button
-                        className="btn btn-danger btn-sm"
-                        onClick={() => handleDelete(item.id)}
-                      >
-                        Delete
-                      </button>
+                    <td className="data-table-action-cell">
+                      <div className="data-table-actions" role="group" aria-label="Product actions">
+                        <button
+                          type="button"
+                          className="data-table-details"
+                          onClick={() => handleView(item)}
+                        >
+                          <FiEye aria-hidden="true" /> Details
+                        </button>
+                        <button
+                          type="button"
+                          className="data-table-delete"
+                          onClick={() => handleDelete(item.id)}
+                        >
+                          <FiTrash2 aria-hidden="true" /> Delete
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
 
                 {!loading && allProducts?.data.length === 0 && (
                   <tr>
-                    <td colSpan={columns.length + 1} className="text-center">
+                    <td colSpan={columns.length + 1} className="data-table-empty">
                       No data found.
                     </td>
                   </tr>
@@ -181,28 +187,28 @@ const Client = () => {
           </div>
 
           {/* 🔥 SERVER-SIDE PAGINATION */}
-          <div className="card-footer d-flex justify-content-between align-items-center">
+          <div className="data-table-pagination" role="navigation" aria-label="Product pages">
             <button
-              className="btn btn-outline-secondary btn-sm"
+              type="button"
               onClick={handlePrev}
               disabled={page === 1}
             >
-              Previous
+              <FiChevronLeft aria-hidden="true" /> Previous
             </button>
 
-            <span className="text-muted">
+            <span className="products-page-count">
               Page {page} of {allProducts.totalPages}
             </span>
 
             <button
-              className="btn btn-outline-secondary btn-sm"
+              type="button"
               onClick={handleNext}
               disabled={page === allProducts.totalPages}
             >
-              Next
+              Next <FiChevronRight aria-hidden="true" />
             </button>
           </div>
-        </div>
+        </section>
       </div>
 
       <ProductsFormModal
