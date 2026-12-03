@@ -56,34 +56,15 @@ export const checkAuthAndNavigate = (navigate) => {
 
 
   export const getLoggedInFullname = () => {
-    const loginUser = localStorage.getItem('authEmployee');
-  
-    if (!loginUser) {
-      return { message: 'No data found', status: false };
-    }
-
-    try {
-      const parsedUser = JSON.parse(loginUser);
-  
-      if (parsedUser && parsedUser.data && parsedUser.data.length > 0) {
-        // return { ...parsedUser.data[0] };
-        return `${parsedUser.data[0].firstname } ${parsedUser.data[0].lastname}`
-      } else {
-        return { message: 'Invalid data format', status: false };
-      }
-    } catch (error) {
-      return { message: 'Failed to parse data', status: false };
-    }
-  
-  }
+    const employee = getLoggedInData();
+    return employee ? `${employee.firstname} ${employee.lastname}` : '';
+  };
 
   export const logout = () => {
     localStorage.removeItem('authEmployee');
     localStorage.removeItem('token');
 
     sessionStorage.clear();
-
-    window.dispatchEvent(new Event('currentShift'));
 
     window.location.replace('/'); // prevents back navigation
   };
@@ -281,5 +262,3 @@ export const getDepartmentName = (id) => {
 
   return departments[id] || "Unknown Department";
 }
-  
-  

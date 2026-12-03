@@ -576,116 +576,115 @@ const QoutationForm = (props) => {
 
 
     return (
-        <>
-            {/* <button onClick={checkApproval}>check approval</button> */}
-            <div className="qoutation">
-                <div className="container mt-5 p-5">
+        <div className="quotation-form">
+            <QuotationFormsInputs
+                clientData={clientData}
+                quotation={{ quotation, setQuotation }}
+                creator={creator}
+                handleClearForm={handleClearForm}
+            />
 
-                    <QuotationFormsInputs
-                     clientData={clientData}
-                     quotation={{ quotation, setQuotation}}
-                     creator={ creator }
-                     handleClearForm={handleClearForm}
-                    />
-           
+            {notification.message && (
+                <FloatNotification message={notification.message} type={notification.type} onClose={() => setNotification('')}/>
+            )}
 
-                    {notification.message && ( 
-                        <FloatNotification message={notification.message} type={notification.type} onClose={() => setNotification('')}/>
-                    )}
+            <div className="quotation-card quotation-table-panel">
+                <AdditionalItemtable
+                    totalAmount={props.totalAmountState.totalAmount}
+                    setTotalAmount={props.totalAmountState.setTotalAmount}
+                    additionalState={{ addtionalItems, setAddtionalItems }}
+                    totalAmountref={props.taf.totalAmountref}
+                    setTotalAmountref={props.taf.setTotalAmountref}
+                    actions={{ calculateAllTaxDiscount, calculateTaxDiscount, getTotalTax }}
+                    reference={{ preAdditionalRef, preProductItemsRef }}
+                    computeTotalProposal={computeTotalProposal}
+                    setDataTotDelete={setDataTotDelete}
+                />
+            </div>
 
-                    
-                    <AdditionalItemtable 
-                         totalAmount={props.totalAmountState.totalAmount}
-                         setTotalAmount={props.totalAmountState.setTotalAmount}
-                         additionalState={{ addtionalItems, setAddtionalItems }}
-                         totalAmountref={props.taf.totalAmountref }
-                         setTotalAmountref={ props.taf.setTotalAmountref }
-                         actions={{ calculateAllTaxDiscount, calculateTaxDiscount, getTotalTax}}
-                         reference={{ preAdditionalRef, preProductItemsRef}}
-                         computeTotalProposal={computeTotalProposal}
-                         setDataTotDelete={setDataTotDelete}
-                    />
+            <div className="quotation-card quotation-table-panel quotation-products">
+                <QoutationTableEditable
+                    setQoutationItem={setQoutationItem}
+                    proposalItemSuccess={props.proposalItemSuccess}
+                    setNotification={setNotification}
+                    totalAmount={props.totalAmountState.totalAmount}
+                    setTotalAmount={props.totalAmountState.setTotalAmount}
+                    setTotalAmountref={props.taf.setTotalAmountref}
+                    totalAmountref={props.taf.totalAmountref}
+                    actions={{ calculateAllTaxDiscount, calculateTaxDiscount, getTotalTax }}
+                    reference={{ preAdditionalRef, preProductItemsRef }}
+                    pid={{ productItemDetails, setProductItemDetails }}
+                    taxDiscountTotal={taxDiscountTotal}
+                    tax={tax}
+                    discount={discount}
+                    additional={addtionalItems}
+                    computeTotalProposal={computeTotalProposal}
+                    setDataTotDelete={setDataTotDelete}
+                />
+            </div>
 
-                    <div className="row table-editable">
-                        <QoutationTableEditable
-                            setQoutationItem={setQoutationItem}
-                            proposalItemSuccess={props.proposalItemSuccess}
-                            setNotification={ setNotification }
-                            totalAmount={ props.totalAmountState.totalAmount }
-                            setTotalAmount={ props.totalAmountState.setTotalAmount }
-                            setTotalAmountref={props.taf.setTotalAmountref}
+            {parseInt(props.taf.totalAmountref) > 0 && (
+                ["tax", "discount"].map((type) => (
+                    <div className="quotation-card quotation-table-panel" key={type}>
+                        <TaxDiscountTable
+                            type={type}
+                            totalAmount={props.totalAmountState.totalAmount}
+                            setTotalAmount={props.totalAmountState.setTotalAmount}
+                            taxDiscount={
+                                type === "tax"
+                                    ? { taxDiscount: tax, setTaxDiscount: setTax }
+                                    : { taxDiscount: discount, setTaxDiscount: setDiscount }
+                            }
                             totalAmountref={props.taf.totalAmountref}
+                            mergeDiscountTax={[...tax, ...discount]}
                             actions={{ calculateAllTaxDiscount, calculateTaxDiscount, getTotalTax }}
-                            reference={{preAdditionalRef, preProductItemsRef}}
-                            pid={{ productItemDetails, setProductItemDetails }}
-                            taxDiscountTotal={taxDiscountTotal}
-                            tax={tax}
-                            discount={discount}
-                            additional={addtionalItems}
+                            preTaxDiscountRef={preTaxDiscountRef}
                             computeTotalProposal={computeTotalProposal}
                             setDataTotDelete={setDataTotDelete}
-                         />
+                        />
                     </div>
+                ))
+            )}
 
-                    {parseInt(props.taf.totalAmountref) > 0 && (
-                        ["tax", "discount"].map((type) => (
-                            <TaxDiscountTable
-                                key={type}
-                                type={type}
-                                totalAmount={ props.totalAmountState.totalAmount }
-                                setTotalAmount={ props.totalAmountState.setTotalAmount }
-                                taxDiscount={
-                                    type === "tax"
-                                        ? { taxDiscount: tax, setTaxDiscount: setTax }
-                                        : { taxDiscount: discount, setTaxDiscount: setDiscount }
-                                }
-                                totalAmountref={props.taf.totalAmountref}
-                                mergeDiscountTax={[...tax, ...discount]}
-                                actions={{ calculateAllTaxDiscount, calculateTaxDiscount, getTotalTax }}
-                                preTaxDiscountRef={preTaxDiscountRef}
-                                computeTotalProposal={computeTotalProposal}
-                                setDataTotDelete={setDataTotDelete}
-                            />
-                        ))
-                    )}
-
-                    <TermsCondition 
+            <div className="quotation-review">
+                <section className="quotation-card quotation-terms" aria-labelledby="quotation-terms-title">
+                    <h3 id="quotation-terms-title">Terms and Conditions</h3>
+                    <TermsCondition
                         termsCondition={termsCondition}
                         setTermsCondition={setTermsCondition}
                     />
+                </section>
 
-                    <TotalAmount 
+                <section className="quotation-card quotation-summary" aria-labelledby="quotation-summary-title">
+                    <h3 id="quotation-summary-title">Quotation Summary</h3>
+                    <TotalAmount
                         totalAmountref={props.taf.totalAmountref}
-                        totalAmount={ props.totalAmountState.totalAmount }
+                        totalAmount={props.totalAmountState.totalAmount}
                         taxDiscountTotal={taxDiscountTotal}
                         addEditItem={addtionalItems}
                     />
-
-                    <div className="row row-btn-qout mt-3 justify-content-end gap-2">
-                    {quotation.id > 0 ? (
-                        <>                        
-                          {/* <button className="btn-qoutation" onClick={handleUpdateQoutation}>Save</button> */}
-
-                         {quotation.department_stage_id === getDepartmentLoggedIn() && (
-                             <button className="btn-qoutation btn-approval" onClick={handleQuotationApproval}>Submit For Approval</button>
-                         )}
-                        </>
-                    ) : (
-                        <button className="btn-qoutation" onClick={handleAddNewQoutation}>Create Quotation</button>
-                    )}
-
-                    </div>
-
-                    <div className="row row-btn-pdf"> 
-                    {props.proposalEdit && sessionStorage.getItem('proposalDetails') && (
-                        <button className="btn-pdf mt-3 mr-auto" onClick={openPdfFile}>
-                            View on PDF
-                        </button>
-                    )}
-                    </div>
-                </div>
+                </section>
             </div>
-        </>
+
+            <div className="quotation-actions">
+                {quotation.id > 0 ? (
+                    <>
+                        {/* <button className="btn-qoutation" onClick={handleUpdateQoutation}>Save</button> */}
+                        {quotation.department_stage_id === getDepartmentLoggedIn() && (
+                            <button className="quotation-button quotation-button-primary" onClick={handleQuotationApproval}>Submit For Approval</button>
+                        )}
+                    </>
+                ) : (
+                    <button className="quotation-button quotation-button-primary" onClick={handleAddNewQoutation}>Create Quotation</button>
+                )}
+
+                {props.proposalEdit && sessionStorage.getItem('proposalDetails') && (
+                    <button className="quotation-button quotation-button-secondary" onClick={openPdfFile}>
+                        View PDF
+                    </button>
+                )}
+            </div>
+        </div>
     );
 };
 

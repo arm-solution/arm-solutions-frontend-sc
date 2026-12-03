@@ -1,106 +1,360 @@
-.qoutation .container {
-    background-color: #ECF0F1;
-    border-radius: 10px;
+.quotation-form {
+  --quotation-ink: #192944;
+  --quotation-muted: #4f617a;
+  --quotation-blue: #2c55cc;
+  --quotation-border: #dbe5f2;
+  --quotation-tint: #f2f6fc;
+  --quotation-gap: clamp(0.75rem, 1.4vw, 1.125rem);
+  --quotation-padding: clamp(0.875rem, 1.65vw, 1.375rem);
+
+  display: grid;
+  gap: var(--quotation-gap);
+  min-width: 0;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--quotation-gap);
+  border: 1px solid var(--quotation-border);
+  border-radius: 18px;
+  background: #f7f9fd;
+  color: var(--quotation-ink);
+  container-type: inline-size;
 }
 
-.row-form {
-    display: flex !important;
-    flex-direction: row !important;
-    border: 2px solid red;
+.quotation-form .quotation-card {
+  min-width: 0;
+  padding: var(--quotation-padding);
+  border: 1px solid var(--quotation-border);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(25 41 68 / 4%);
 }
 
-.row .form-group {
-    display: flex !important;
-    flex-direction: row !important;
+.quotation-form :is(.quotation-card h3, .quotation-table-panel h4, .quotation-table-panel h5) {
+  margin: 0 0 0.875rem;
+  color: var(--quotation-ink);
+  font-size: 1.025rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-label {
-    margin-right: 1rem;
+.quotation-form .quotation-table-panel h5.text-muted {
+  color: var(--quotation-ink) !important;
 }
 
+.quotation-form .quotation-table-panel {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a7b9d6 transparent;
+}
 
-.row-btn-qout {
-    display: flex;
-    justify-content: flex-end;
-    gap: 1rem;
+.quotation-form .quotation-table-panel .container {
+  width: 100%;
+  max-width: none;
+  margin: 0 !important;
+  padding: 0;
+}
+
+.quotation-form .table-editable-container {
+  display: block;
+  width: auto;
+  overflow: visible;
+}
+
+.quotation-form .quotation-table-panel .table {
+  --bs-table-color: var(--quotation-ink);
+  --bs-table-border-color: var(--quotation-border);
+
+  min-width: 36rem;
+  margin-bottom: 0.75rem;
+  table-layout: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--quotation-border);
+  border-radius: 9px;
+  font-size: 0.825rem;
+}
+
+.quotation-form .quotation-products .table {
+  min-width: 49rem;
+}
+
+.quotation-form .quotation-table-panel .table > :is(thead, tbody) > tr {
+  border: 0;
+}
+
+.quotation-form .quotation-table-panel .table > :is(thead, tbody) > tr > * {
+  width: auto;
+  padding: 0.625rem;
+  border: 0;
+  border-bottom: 1px solid var(--quotation-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.quotation-form .quotation-table-panel .table > thead > tr > th {
+  background: var(--quotation-tint);
+  color: var(--quotation-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.quotation-form .quotation-table-panel .table > thead > tr > :first-child {
+  border-start-start-radius: 8px;
+}
+
+.quotation-form .quotation-table-panel .table > thead > tr > :last-child {
+  border-start-end-radius: 8px;
+}
+
+.quotation-form .quotation-table-panel .table > tbody > tr:last-child > :first-child {
+  border-end-start-radius: 8px;
+}
+
+.quotation-form .quotation-table-panel .table > tbody > tr:last-child > :last-child {
+  border-end-end-radius: 8px;
+}
+
+.quotation-form .quotation-table-panel .table > tbody > tr:last-child > *,
+.quotation-form .quotation-table-panel .table > thead:has(+ tbody:empty) > tr > * {
+  border-bottom: 0;
+}
+
+.quotation-form .quotation-table-panel .table > tbody > tr:hover > * {
+  background: #f8faff;
+}
+
+.quotation-form .quotation-table-panel .table > tbody > tr > :last-child {
+  white-space: nowrap;
+}
+
+.quotation-form .quotation-products .table :is(th, td):nth-child(2) {
+  min-width: 11rem;
+}
+
+.quotation-form .quotation-table-panel .table input:not([type='checkbox']) {
+  min-width: 4rem;
+}
+
+.quotation-form :is(.form-control, .form-select) {
+  border-color: #c7d4e7;
+  border-radius: 8px;
+  color: var(--quotation-ink);
+}
+
+.quotation-form :is(.form-control, .form-select):focus {
+  border-color: #6b89e5;
+  box-shadow: 0 0 0 3px rgb(44 85 204 / 15%);
+}
+
+.quotation-form .quotation-table-panel :is(.form-control, .form-select) {
+  min-height: 2.125rem;
+  font-size: 0.825rem;
+}
+
+.quotation-form .product-dropdown-toggle {
+  padding-right: 2rem;
+  white-space: normal;
+}
+
+.quotation-form .product-dropdown-toggle::after {
+  display: none;
+}
+
+.quotation-form .quotation-table-panel .btn {
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.quotation-form .quotation-table-panel .container > .btn-primary {
+  --bs-btn-color: #2344a6;
+  --bs-btn-bg: #edf3ff;
+  --bs-btn-border-color: #d4e0fb;
+  --bs-btn-hover-color: #1f3a90;
+  --bs-btn-hover-bg: #dfebff;
+  --bs-btn-hover-border-color: #bccff4;
+
+  min-height: 2.125rem;
+  margin-bottom: 0 !important;
+  padding-inline: 0.75rem;
+}
+
+.quotation-form .quotation-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--quotation-gap);
+  align-items: start;
+}
+
+.quotation-form .quotation-terms .custom-editor-container {
+  padding: 0;
+}
+
+.quotation-form .quotation-terms .ql-toolbar.ql-snow {
+  border-color: var(--quotation-border);
+  border-radius: 8px 8px 0 0;
+  background: var(--quotation-tint);
+}
+
+.quotation-form .quotation-terms .ql-container.ql-snow {
+  min-height: 0;
+  padding: 0;
+  border-color: var(--quotation-border);
+  border-radius: 0 0 8px 8px;
+  font-family: inherit;
+}
+
+.quotation-form .quotation-terms .ql-editor {
+  min-height: 10rem;
+  overflow-wrap: anywhere;
+}
+
+.quotation-form .quotation-summary {
+  background: #f2f6ff;
+  border-color: #d6e2fa;
+}
+
+.quotation-form .total-amount {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  align-items: baseline;
+  gap: 0.625rem 0.75rem;
+  margin: 0 !important;
+}
+
+.quotation-form .total-amount > p {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.quotation-form .total-amount .label-text {
+  color: var(--quotation-muted);
+  text-align: left;
+}
+
+.quotation-form .total-amount .total-amout-text {
+  color: var(--quotation-ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.quotation-form .total-amount .total-amout-text span {
+  color: inherit;
+}
+
+.quotation-form .total-amount > p:nth-last-child(-n + 2) {
+  align-self: stretch;
+  padding-top: 0.75rem;
+  border-top: 1px solid #cbdaf5;
+  color: #2344a6;
+  font-weight: 600;
+}
+
+.quotation-form .total-amount > p:last-child {
+  font-size: 1rem;
+}
+
+.quotation-form .quotation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.625rem;
+  padding: 0.625rem 0 0;
+  border-top: 1px solid var(--quotation-border);
+}
+
+.quotation-form .quotation-actions:empty {
+  display: none;
+}
+
+.quotation-form .quotation-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.quotation-form .quotation-button:focus-visible {
+  outline: 2px solid var(--quotation-blue);
+  outline-offset: 2px;
+}
+
+.quotation-form .quotation-button-primary {
+  color: #fff;
+  background: var(--quotation-blue);
+}
+
+.quotation-form .quotation-button-primary:hover {
+  background: #2344a6;
+}
+
+.quotation-form .quotation-button-secondary {
+  color: #2344a6;
+  background: #fff;
+  border-color: #cbdaf5;
+}
+
+.quotation-form .quotation-button-secondary:hover {
+  background: #edf3ff;
+  border-color: #a9c0f1;
+}
+
+@container (min-width: 45rem) {
+  .quotation-form .quotation-review {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.52fr);
   }
-  
-  .btn-qoutation {
-    width: 12rem;
-    font-weight: 500;
-    border: 1px solid transparent;
-    border-radius: 2px;
-    height: 36px;
-    font-size: 14px;
-    color: #ffffff;
-    background-color: #007c89;
-    cursor: pointer;
-    transition: background-color 0.2s ease-in-out;
-    padding: 0 18px;
-    line-height: 34px;
-  
-    &:hover {
-      background-color: #006570;
-    }
-  }
-  
-  .btn-approval {
-    background-color: #00575e;
-  
-    &:hover {
-      background-color: #00464c;
-    }
-  }
-  
-
-.btn-pdf {
-    width: 20rem;
-    outline: none;
-    cursor: pointer;
-    font-weight: 500;
-    border: 1px solid transparent;
-    border-radius: 2px;
-    height: 36px;
-    line-height: 34px;
-    font-size: 14px;
-    color: #ffffff;
-    background-color: #D22B2B;
-
 }
 
-.row-btn-pdf {
-    display: flex;
-    justify-content: end;
+@container (min-width: 53rem) {
+  .quotation-form .quotation-products {
+    overflow: visible;
+  }
 }
 
-.row-btn-qout {
-    display: flex;
-    justify-content: end;
+@container (max-width: 53rem) {
+  .quotation-form .product-dropdown-container .dropdown-menu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0.375rem;
+  }
+
+  .quotation-form .product-dropdown-container .dropdown-item {
+    white-space: normal;
+  }
+}
+
+@container (max-width: 28rem) {
+  .quotation-form .quotation-actions .quotation-button {
+    flex: 1 1 100%;
+  }
 }
 
 @media (max-width: 900px) {
+  .quotation-form .quotation-table-panel .table td input.form-control {
+    width: 100% !important;
+  }
 
-    .qoutation .container{
-        margin: 0 !important;
-        padding: 0 !important;
-        background-color: #ffffff;
-    }
+  .quotation-form .quotation-products .table td input[type='checkbox'] {
+    width: 1em !important;
+  }
+}
 
-    .row {
-        margin-top: 0 !important;
-        display: flex !important;
-        flex-direction: column !important;
-    }
-    .qoutation .form-group {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 85%;
-    }
-
-
-    .btn-qoutation {
-        margin-top: 2rem;
-    }
+@media (max-width: 600px) {
+  .quotation-form {
+    --quotation-gap: 0.625rem;
+    --quotation-padding: 0.75rem;
+  }
 }
 
 

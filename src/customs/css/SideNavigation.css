@@ -99,7 +99,8 @@ body {
 }
 
 .dashboard-menu-toggle:focus-visible,
-#sidebar a:focus-visible {
+#sidebar a:focus-visible,
+#sidebar button.sidebar-link:focus-visible {
   outline: 2px solid #e8efff;
   outline-offset: -2px;
 }
@@ -164,12 +165,15 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #fff url('../../assets/images/arm_circle_logo-nbg.png') center / 38px no-repeat;
+  background: #fff url('../../assets/images/arm_circle_logo-nbg.png') no-repeat;
+  /* The PNG has extra transparent padding on the right and bottom. */
+  background-position: calc(50% + 1.15px) calc(50% + 2px);
+  background-size: 38px;
   content: '';
 }
 
 #sidebar:not(.expand) .sidebar-logo,
-#sidebar:not(.expand) a.sidebar-link span {
+#sidebar:not(.expand) .sidebar-link span {
   display: none;
 }
 
@@ -194,7 +198,7 @@ body {
   margin-top: 4px;
 }
 
-#sidebar a.sidebar-link {
+#sidebar :is(a, button).sidebar-link {
   position: relative;
   display: flex;
   align-items: center;
@@ -208,6 +212,14 @@ body {
   white-space: nowrap;
 }
 
+#sidebar button.sidebar-link {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
 #sidebar .sidebar-link i {
   flex: none;
   width: 20px;
@@ -215,7 +227,7 @@ body {
   text-align: center;
 }
 
-#sidebar a.sidebar-link:hover {
+#sidebar :is(a, button).sidebar-link:hover {
   background-color: rgb(255 255 255 / 10%);
   color: #fff;
 }

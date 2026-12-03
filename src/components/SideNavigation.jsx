@@ -1,9 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState } from 'react';
 import { logout } from '../customs/global/manageLocalStorage';
-import { Link, NavLink } from 'react-router-dom';
-import { resetCurrentDtr } from '../store/features/dtrSlice';
-import { useDispatch } from 'react-redux';
+import { NavLink } from 'react-router-dom';
 import "./../customs/css/SideNavigation.css";
 import { isDepartmentAllowed } from '../customs/global/manageLocalStorage';
 import { getLoggedInID } from '../customs/global/manageLocalStorage';
@@ -12,17 +10,11 @@ import { getLoggedInID } from '../customs/global/manageLocalStorage';
 
 const SideNavigation = ({ isExpanded, showSideNav }) => {
     // const navigate = useNavigate();
-    const dispatch = useDispatch();
 
     const [expandedDropdown, setExpandedDropdown] = useState(null); // State to track expanded dropdown
 
     const style = { display: !showSideNav && 'flex' }
 
-
-    const handleLogout = () => {
-        dispatch(resetCurrentDtr());
-        logout();
-    };
 
     const toggleDropdown = (id) => {
         setExpandedDropdown(expandedDropdown === id ? null : id); // Toggle dropdown state
@@ -198,10 +190,10 @@ const SideNavigation = ({ isExpanded, showSideNav }) => {
 
                 </ul>
                 <div className="sidebar-footer">
-                    <Link className="sidebar-link" aria-label="Logout" onClick={handleLogout}>
+                    <button type="button" className="sidebar-link" aria-label="Logout" onClick={logout}>
                         <i className="lni lni-exit"></i>
                         <span>Logout</span>
-                    </Link>
+                    </button>
                 </div>
             </aside>
         </>
